@@ -56,7 +56,7 @@ for(batch_id in unique(sample.df$Batch)){
 # Quality control filtering
 cell.use <- sample.combined@meta.data %>%
   rownames_to_column("Cell") %>%
-  filter(nFeature_RNA > 250, nCount_RNA > 500, percent.mt < 20) %>%
+  filter(nFeature_RNA > 250, nCount_RNA > 500, percent.mt < 30) %>%
   pull(Cell)
 
 merge <- subset(sample.combined, cell = cell.use)
